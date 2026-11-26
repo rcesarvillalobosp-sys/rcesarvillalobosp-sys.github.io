@@ -67,6 +67,13 @@ export const PROYECTOS = [
     tags: ['SymPy', 'FastAPI', 'Next.js'], links: {},
   },
   {
+    id: 'folio', t: 'Folio', sub: 'Editor LaTeX con compilación local', cat: ['ing'], img: '/img/folio.webp',
+    d: 'Editor LaTeX en el navegador con árbol de archivos, autocompletado, bibliografía, lista de errores y vista previa del PDF; compila en el propio equipo.',
+    sirve: 'Redactar informes técnicos, tesis y artículos en LaTeX sin cuentas ni límites de compilación.',
+    tags: ['LaTeX', 'Node.js', 'XeLaTeX', 'BibTeX'],
+    links: { codigo: GH + 'folio-latex', pdf: pdf('folio-latex', 'docs/Folio.pdf') },
+  },
+  {
     id: 'kimi', t: 'Kimi', sub: 'Facturación electrónica SUNAT', cat: ['ing'], img: '/img/kimi.webp',
     d: 'Punto de venta, comprobantes electrónicos, inventario y caja para negocios peruanos; funciona sin internet.',
     sirve: 'Que un negocio venda y emita boletas y facturas válidas ante SUNAT desde una sola aplicación.',
