@@ -197,7 +197,7 @@ function Perfil() {
       </div>
       <div className="formacion">
         <div><span className="mono">FORMACIÓN</span><b>Ingeniería en Telecomunicaciones</b> — egresado<br />Universidad Nacional de San Agustín de Arequipa · 2020 – 2024</div>
-        <div><span className="mono">CURSOS</span>Estándares de Seguridad «Reglas para Vivir» — TECUSP<br />LPX — Motorola Solutions</div>
+        <div><span className="mono">CURSOS</span>Estándares de Seguridad «Reglas para Vivir» — TECSUP<br />LPX — Motorola Solutions</div>
       </div>
     </section>
   );

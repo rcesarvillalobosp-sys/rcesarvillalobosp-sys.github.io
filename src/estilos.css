@@ -38,17 +38,16 @@ body::after { content: ''; position: fixed; inset: -50%; z-index: 90; pointer-ev
 .ui__reloj { justify-self: end; }
 .ui__barra { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff; transform-origin: left; }
 
-.hero { position: relative; min-height: 100vh; padding: 90px 26px 40px; display: grid; grid-template-columns: 1fr minmax(260px, 30vw) 1fr; grid-template-rows: auto 1fr auto; gap: 20px; overflow: hidden; }
+.hero { position: relative; min-height: 100vh; padding: 90px 26px 40px; display: grid; grid-template-columns: 1fr minmax(260px, 27vw); grid-template-rows: auto 1fr auto; gap: 20px; overflow: hidden; }
 .hero__meta { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 10px; }
-.hero__titulo { grid-column: 1 / -1; grid-row: 2; align-self: center; margin: 0; z-index: 1; pointer-events: none; color: var(--tinta);
-  font: 800 clamp(64px, 15.5vw, 260px)/.84 var(--display); font-stretch: 72%; letter-spacing: -.035em; }
-.hero__titulo .linea-mask:nth-child(2) { text-align: right; }
-.hero__foto { grid-column: 2; grid-row: 2; align-self: center; position: relative; z-index: 2; box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); aspect-ratio: 4 / 5; overflow: hidden; background: #222; }
+.hero__titulo { grid-column: 1; grid-row: 2; align-self: center; margin: 0; z-index: 1; pointer-events: none; color: var(--tinta);
+  font: 800 clamp(56px, 12.6vw, 236px)/.86 var(--display); font-stretch: 72%; letter-spacing: -.035em; }
+.hero__foto { grid-column: 2; grid-row: 2 / 4; align-self: end; position: relative; z-index: 2; box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); aspect-ratio: 4 / 5; overflow: hidden; background: #222; }
 .hero__foto img { width: 100%; height: 100%; object-fit: cover; }
 .hero__foto-etq { position: absolute; left: 10px; bottom: 10px; color: #fff; }
 .hero__texto { grid-column: 1; grid-row: 3; max-width: 420px; font-size: 15px; color: #2b2c31; margin: 0; }
 .hero__texto b { font-weight: 600; color: var(--tinta); }
-.hero__bajar { grid-column: 3; grid-row: 3; justify-self: end; align-self: end; display: flex; gap: 8px; }
+.hero__bajar { grid-column: 1; grid-row: 3; justify-self: end; align-self: end; display: flex; gap: 8px; }
 .hero__bajar span { display: inline-block; animation: bajar 1.8s var(--ease) infinite; }
 @keyframes bajar { 50% { transform: translateY(5px); } }
 
