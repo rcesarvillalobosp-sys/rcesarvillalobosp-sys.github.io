@@ -105,7 +105,7 @@ function Hero({ listo }) {
         </motion.div>
         <motion.p className="hero__texto" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: SUAVE, delay: 0.8 }}>
           <b>Egresado de Ingeniería en Telecomunicaciones</b> (UNSA). Experiencia en campo con <b>4G/5G</b>, equipos <b>Huawei</b>, <b>torres</b>,{' '}
-          <b>fibra óptica</b> y <b>radios y repetidoras Motorola</b>; desarrollo herramientas de software para ingeniería RF y redes.
+          <b>fibra óptica</b>, <b>gabinetes de telecomunicaciones</b> y <b>sistemas de radiocomunicación con equipos MOTOROLA</b>; desarrollo herramientas de software para ingeniería RF y redes.
         </motion.p>
         <motion.a href="#trabajos" className="hero__bajar mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
           DESLIZA PARA EXPLORAR <span>↓</span></motion.a>
