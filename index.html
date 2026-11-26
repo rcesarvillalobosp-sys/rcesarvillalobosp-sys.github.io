@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricardo Villalobos Perez · Ingeniería de Telecomunicaciones</title>
+<meta name="description" content="Portafolio de Ricardo Villalobos Perez: telecomunicaciones, RF, 4G/5G, fibra óptica, torres y desarrollo de herramientas de ingeniería.">
+<meta property="og:title" content="Ricardo Villalobos Perez · Telecomunicaciones y RF">
+<meta property="og:description" content="Proyectos de ingeniería RF, redes móviles, redes de datos y operaciones de campo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<canvas id="ondas" aria-hidden="true"></canvas>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><span class="punto"></span>RVP</a>
+  <nav>
+    <a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#competencias">Competencias</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <p class="kicker mono">// Ingeniería de Telecomunicaciones · Arequipa, Perú</p>
+  <h1>Ricardo<br>Villalobos Perez</h1>
+  <p class="lema">Instalo y pongo en servicio <b>redes de radio, 4G/5G y fibra óptica</b> en campo, y desarrollo
+    <b>herramientas de software para ingeniería RF</b> que hacen ese trabajo más preciso.</p>
+  <div class="chips-hero">
+    <span>4G LTE · 5G NR</span><span>Radio Motorola</span><span>Fibra óptica</span><span>Torres · trabajo en altura</span><span>RF y propagación</span><span>Python · TypeScript</span>
+  </div>
+  <div class="cifras">
+    <div><b data-n="7">0</b><span>proyectos públicos de telecom y redes</span></div>
+    <div><b data-n="3">0</b><span>empresas del sector</span></div>
+    <div><b data-n="18">0</b><span>proyectos de software desarrollados</span></div>
+  </div>
+  <a class="cta" href="#proyectos">Ver proyectos ↓</a>
+</section>
+
+<section id="proyectos">
+  <div class="cab"><h2>Proyectos</h2><p>Cada repositorio incluye un documento de presentación en PDF.</p></div>
+  <div class="filtros" role="tablist" aria-label="Filtrar proyectos">
+    <button class="activo" data-f="todos">Todos</button>
+    <button data-f="rf">RF y propagación</button>
+    <button data-f="movil">Redes móviles</button>
+    <button data-f="redes">Redes de datos</button>
+    <button data-f="campo">Operación de campo</button>
+    <button data-f="software">Otro software</button>
+  </div>
+  <div id="rejilla" class="rejilla"></div>
+  <details class="privados">
+    <summary>Otros desarrollos (repositorios privados)</summary>
+    <div id="privados" class="lista-privados"></div>
+  </details>
+</section>
+
+<section id="experiencia">
+  <div class="cab"><h2>Experiencia</h2></div>
+  <ol class="linea">
+    <li><span class="cuando mono">2026</span><h3>Técnico de telecomunicaciones · <em>SOFTEL</em></h3>
+      <p>Instalación en torres de telecomunicaciones con trabajo en altura: montaje de antenas, radios y tendido de fibra óptica, en cuadrillas con liderazgo de equipo.</p></li>
+    <li><span class="cuando mono">—</span><h3>Técnico de instalación 4G/5G · <em>GEESEBE S.R.L.</em></h3>
+      <p>Instalación y puesta en servicio de equipos de telecomunicaciones de tecnologías 4G LTE y 5G NR.</p></li>
+    <li><span class="cuando mono">2024</span><h3>Técnico de telecomunicaciones · <em>Peru Mobile Telecom S.A.C.</em></h3>
+      <p>Servicios como contratista para Sociedad Minera Cerro Verde: instalación de antenas y radios Motorola en camionetas, buses y minivans de transporte de personal minero.</p></li>
+  </ol>
+</section>
+
+<section id="competencias">
+  <div class="cab"><h2>Competencias</h2></div>
+  <div class="comp">
+    <div><h3>Telecomunicaciones</h3><ul><li>Instalación de RRU/AAU, antenas sectoriales y jumpers</li><li>4G LTE, 5G NR</li><li>Fibra óptica: tendido, conectorización y pruebas</li><li>Radios Motorola: instalación vehicular y programación</li><li>Trabajo en altura y seguridad en torres</li></ul></div>
+    <div><h3>Ingeniería RF</h3><ul><li>Presupuesto de enlace y zonas de Fresnel</li><li>Modelos ITM, Hata, UIT-R</li><li>KPIs RSRP, RSRQ, SINR y handover</li><li>Carta de Smith y parámetros S</li></ul></div>
+    <div><h3>Software</h3><ul><li>Python (NumPy, pandas, FastAPI)</li><li>TypeScript, React, Electron</li><li>Linux, Git, Docker</li><li>AutoCAD</li></ul></div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <h2>¿Conversamos?</h2>
+  <p>Disponible para proyectos de despliegue, mantenimiento y optimización de redes.</p>
+  <div class="enlaces">
+    <a href="https://www.linkedin.com/in/ricardo-cesar-villalobos-perez-58248a343" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/rcesarvillalobosp-sys" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+<footer class="mono">© 2026 Ricardo Villalobos Perez</footer>
+<script src="proyectos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
