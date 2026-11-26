@@ -1,0 +1,125 @@
+const GH = 'https://github.com/rcesarvillalobosp-sys/';
+const pdf = (repo, ruta) => `${GH}${repo}/blob/main/${ruta}`;
+
+export const CATEGORIAS = [
+  ['todos', 'Todos'],
+  ['rf', 'RF y propagación'],
+  ['movil', 'Redes móviles'],
+  ['redes', 'Redes de datos'],
+  ['campo', 'Operación de campo'],
+  ['ing', 'Ingeniería y software'],
+];
+
+export const PROYECTOS = [
+  {
+    id: 'rf-workbench', t: 'RF Engineering Workbench', sub: 'Análisis y diseño de sistemas de radiofrecuencia', cat: ['rf'], img: '/img/rf-workbench.webp', destacado: true,
+    d: 'Carta de Smith interactiva, adaptación de impedancias, líneas de transmisión, parámetros S, calibración, TDR y conexión a analizadores vectoriales.',
+    sirve: 'Diseñar redes de adaptación de antenas y amplificadores, estudiar líneas y parámetros S, y preparar o interpretar mediciones con NanoVNA, LibreVNA o equipos SCPI.',
+    tags: ['Carta de Smith', 'Parámetros S', 'VNA', 'Python', 'Electron'],
+    links: { codigo: GH + 'rf-engineering-workbench', pdf: pdf('rf-engineering-workbench', 'docs/Presentacion-RF-Engineering-Workbench.pdf'), demo: GH + 'rf-engineering-workbench-releases/releases/latest', demoTxt: 'Descargar' },
+  },
+  {
+    id: 'radio-mobile', t: 'Radio Mobile NG', sub: 'Planificación de radioenlaces y cobertura', cat: ['rf', 'movil'], img: '/img/radio-mobile.webp', destacado: true,
+    d: 'Radioenlaces, coberturas, interferencia y disponibilidad con Longley-Rice (ITM), Hata y recomendaciones UIT-R sobre terreno Copernicus de 30 m.',
+    sirve: 'Decidir dónde instalar antenas y repetidoras, con qué altura y potencia, comprobando línea de vista, zonas de Fresnel y margen antes de ir a campo.',
+    tags: ['Propagación', 'ITM', 'UIT-R', 'Fresnel', 'TypeScript'],
+    links: { codigo: GH + 'RadioMobileApp', pdf: pdf('RadioMobileApp', 'docs/Radio-Mobile-NG.pdf') },
+  },
+  {
+    id: 'rf-drive', t: 'RF Drive Analyzer', sub: 'Análisis de drive test LTE', cat: ['movil'], img: '/img/rf-drive.webp',
+    d: 'Clasifica RSRP, RSRQ y SINR, detecta zonas problemáticas por clustering geográfico y analiza handovers tardíos, prematuros y ping-pong.',
+    sirve: 'Convertir las mediciones de una campaña de drive test en un diagnóstico accionable para la optimización de la red móvil.',
+    tags: ['Drive test', 'LTE', 'Handover', 'pandas', 'DBSCAN'],
+    links: { codigo: GH + 'rf-drive-analyzer', pdf: pdf('rf-drive-analyzer', 'docs/RF-Drive-Analyzer.pdf') },
+  },
+  {
+    id: 'ncc', t: 'Network Command Center', sub: 'Gestión de routers y switches multimarca', cat: ['redes'], img: '/img/ncc.webp', destacado: true,
+    d: 'Inventario, puertos, tráfico, diagnóstico, comandos con respaldo previo y auditoría de seguridad para MikroTik, Cisco, Huawei y SNMP.',
+    sirve: 'Saber qué hay conectado en la red, detectar configuraciones inseguras y aplicar cambios sin riesgo de dejar la red fuera de servicio.',
+    tags: ['MikroTik', 'Cisco', 'Huawei', 'SNMP', 'FastAPI', 'React'],
+    links: { codigo: GH + 'network-command-center', pdf: pdf('network-command-center', 'docs/Network-Command-Center.pdf') },
+  },
+  {
+    id: 'enlace', t: 'Enlace de Campo', sub: 'Operaciones de campo en telecomunicaciones', cat: ['campo'], img: '/img/enlace.webp',
+    d: 'Checklists guiados de empalme de fibra, ONT GPON, torres y sitios con mediciones validadas; manuales, certificaciones de altura e inventario por zona.',
+    sirve: 'Organizar y auditar el trabajo de las cuadrillas: qué se instaló, con qué mediciones, quién lo hizo y con qué material.',
+    tags: ['Fibra óptica', 'GPON', 'Torres', 'Trabajo en altura'],
+    links: { codigo: GH + 'enlace-de-campo', pdf: pdf('enlace-de-campo', 'docs/Enlace-de-Campo.pdf'), demo: 'https://rcesarvillalobosp-sys.github.io/enlace-de-campo/' },
+  },
+  {
+    id: 'security-vision', t: 'Security Vision', sub: 'Video sobre IP con inteligencia artificial', cat: ['redes', 'ing'], img: '/img/security-vision.webp',
+    d: 'Cámaras RTSP/IP y WebRTC para supervisar el uso de EPP: detección, tracking, reglas temporales e incidentes con evidencia firmada.',
+    sirve: 'Prevenir accidentes en minería y construcción usando las cámaras IP existentes, sin reconocimiento facial.',
+    tags: ['RTSP', 'WebRTC', 'Visión', 'ONNX', 'PostgreSQL'],
+    links: { codigo: GH + 'SECURITY_VISION', pdf: pdf('SECURITY_VISION', 'docs/presentacion/Security-Vision-Presentacion.pdf') },
+  },
+  {
+    id: 'cybercommand', t: 'CyberCommand', sub: 'Reconocimiento de redes para auditorías', cat: ['redes'], img: '/img/cybercommand.webp',
+    d: 'Genera los comandos de descubrimiento, puertos, servicios, web y DNS para auditorías autorizadas. No ejecuta nada por sí mismo.',
+    sirve: 'Preparar sin errores el reconocimiento de una red propia o de laboratorio y documentar el procedimiento.',
+    tags: ['Redes', 'Seguridad', 'Python'],
+    links: { codigo: GH + 'cybercommand', pdf: pdf('cybercommand', 'docs/CyberCommand.pdf') },
+  },
+  {
+    id: 'mathcore', t: 'MathCore AI', sub: 'Matemática de ingeniería verificable', cat: ['ing'], portada: 'Σ',
+    d: '26 operaciones de cálculo, álgebra lineal, EDO, transformadas y métodos numéricos con pasos y verificación independiente.',
+    sirve: 'Resolver problemas de ingeniería —circuitos RLC, señales, control— con método y comprobación explícitos.',
+    tags: ['SymPy', 'FastAPI', 'Next.js'], links: {},
+  },
+  {
+    id: 'kimi', t: 'Kimi', sub: 'Facturación electrónica SUNAT', cat: ['ing'], img: '/img/kimi.webp',
+    d: 'Punto de venta, comprobantes electrónicos, inventario y caja para negocios peruanos; funciona sin internet.',
+    sirve: 'Que un negocio venda y emita boletas y facturas válidas ante SUNAT desde una sola aplicación.',
+    tags: ['SUNAT', 'FastAPI', 'PostgreSQL'],
+    links: { codigo: GH + 'kimi', pdf: pdf('kimi', 'docs/Kimi.pdf'), demo: 'https://rcesarvillalobosp-sys.github.io/kimi/' },
+  },
+  {
+    id: 'presupuesto', t: 'Presupuesto Regional', sub: 'Datos abiertos del MEF', cat: ['ing'], img: '/img/presupuesto.webp',
+    d: 'Explorador del presupuesto y la ejecución del gasto de los 25 gobiernos regionales del Perú.',
+    sirve: 'Que cualquier ciudadano vea cuánto tiene su región, en qué lo gasta y qué tan rápido lo ejecuta.',
+    tags: ['React', 'ETL', 'PWA'],
+    links: { codigo: GH + 'presupuesto-regional', pdf: pdf('presupuesto-regional', 'docs/Presupuesto-Regional.pdf'), demo: 'https://rcesarvillalobosp-sys.github.io/presupuesto-regional/' },
+  },
+  {
+    id: 'docufusion', t: 'DocuFusión', sub: 'Integridad documental en el navegador', cat: ['ing'], img: '/img/docufusion.webp',
+    d: 'Unir, dividir y reordenar PDF con validación por capas y verificación de cada resultado, sin subir archivos.',
+    sirve: 'Preparar expedientes en PDF con la garantía de que el resultado está completo y no dañado.',
+    tags: ['PDF', 'TypeScript', 'Web Workers'],
+    links: { codigo: GH + 'APPpdf', pdf: pdf('APPpdf', 'docs/DocuFusion.pdf'), demo: 'https://rcesarvillalobosp-sys.github.io/APPpdf/' },
+  },
+  {
+    id: 'video', t: 'Video a Texto', sub: 'Transcripción local con Whisper', cat: ['ing'], img: '/img/video.webp',
+    d: 'Transcribe video y audio en el navegador con modelos Whisper; exporta TXT y subtítulos SRT.',
+    sirve: 'Obtener transcripciones privadas de clases, entrevistas o reuniones.',
+    tags: ['Whisper', 'WebGPU'],
+    links: { codigo: GH + 'audio_to_text', pdf: pdf('audio_to_text', 'docs/Video-a-Texto.pdf'), demo: 'https://rcesarvillalobosp-sys.github.io/audio_to_text/' },
+  },
+  {
+    id: 'mathix', t: 'Mathix', sub: 'Recorte de pantalla a LaTeX', cat: ['ing'], portada: '∫',
+    d: 'Convierte fórmulas visibles en pantalla a LaTeX con reconocimiento local y verificación cruzada.',
+    sirve: 'Ahorrar la transcripción manual de fórmulas en informes y tesis.', tags: ['OCR', 'PySide6'], links: {},
+  },
+  {
+    id: 'hand', t: 'Hand Tracking', sub: 'Presentaciones controladas con gestos', cat: ['ing'], portada: '✋',
+    d: 'Diapositivas, puntero, anotaciones y zoom con gestos de la mano frente a la cámara, procesados localmente.',
+    sirve: 'Exponer sin control remoto, de forma natural y privada.', tags: ['MediaPipe', 'OpenCV'], links: {},
+  },
+];
+
+export const EXPERIENCIA = [
+  { anio: '2026', puesto: 'Técnico de Telecomunicaciones — Torres e infraestructura', emp: 'SOFTEL',
+    items: ['Montaje de antenas, radios y accesorios en torres con trabajo en altura.', 'Tendido y conexión de fibra óptica entre torre y gabinetes.', 'Liderazgo y compañerismo en cuadrilla para cumplir plazos con seguridad.'] },
+  { anio: '2025', puesto: 'Técnico de Instalación — 4G / 5G', emp: 'GEESEBE S.R.L.',
+    items: ['Instalación y puesta en servicio de equipos 4G LTE y 5G NR.', 'Montaje de antenas sectoriales y RRU/AAU, jumpers y enlaces de fibra.', 'Pruebas de verificación y documentación de cierre.'] },
+  { anio: '2024', puesto: 'Técnico en Telecomunicaciones', emp: 'PERU MOBILE TELECOM S.A.C. · para Sociedad Minera Cerro Verde',
+    items: ['Instalación de antenas y radios Motorola en camionetas, buses y minivans de transporte de personal minero.', 'Configuración y optimización de radiocomunicaciones.', 'Mantenimiento, diagnóstico y reparación de equipos Tx/Rx.'] },
+];
+
+export const COMPETENCIAS = [
+  ['Redes móviles', ['4G LTE', '5G NR', 'RRU / AAU', 'Antenas sectoriales', 'Jumpers RF']],
+  ['Infraestructura', ['Torres', 'Trabajo en altura', 'Puesta a tierra', 'Seguridad']],
+  ['Fibra óptica', ['Tendido', 'Conectorización', 'Enlaces CPRI', 'GPON']],
+  ['Radiocomunicaciones', ['Radios Motorola', 'Instalación vehicular', 'VHF / UHF']],
+  ['Ingeniería RF', ['Radioenlaces', 'Fresnel', 'RSRP · RSRQ · SINR', 'Carta de Smith']],
+  ['Software', ['Python', 'TypeScript', 'React', 'Linux', 'AutoCAD', 'Git']],
+];
