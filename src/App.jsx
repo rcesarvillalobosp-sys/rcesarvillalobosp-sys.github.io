@@ -7,7 +7,7 @@ import { GALERIAS } from './galerias.js';
 const Carrusel = lazy(() => import('./Escenas.jsx').then(m => ({ default: m.Carrusel })));
 const Tunel = lazy(() => import('./Escenas.jsx').then(m => ({ default: m.Tunel })));
 
-const LINKEDIN = 'https://www.linkedin.com/in/ricardo-cesar-villalobos-perez-58248a343';
+const LINKEDIN = 'https://www.linkedin.com/in/ricardo-c%C3%A9sar-villalobos-p%C3%A9rez-58248a343';
 const GITHUB = 'https://github.com/rcesarvillalobosp-sys';
 const EASE = [0.76, 0, 0.24, 1];
 const SUAVE = [0.22, 1, 0.36, 1];
