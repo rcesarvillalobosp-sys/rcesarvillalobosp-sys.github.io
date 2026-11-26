@@ -101,13 +101,13 @@ function Corredor({ proyectos, progreso, actualRef }) {
   const vel = useRef(0), z = useRef(4);
   const sep = 5.5, largo = proyectos.length * sep;
   useFrame(({ camera, pointer }) => {
-    const objetivo = 4 - progreso.get() * (largo + 2);
+    const objetivo = 4 - progreso.get() * (largo + 6);
     const antes = z.current;
     z.current += (objetivo - z.current) * 0.08;
     vel.current = THREE.MathUtils.clamp((antes - z.current) * 1.6, -1, 1);
     camera.position.set(pointer.x * 0.35, pointer.y * 0.2, z.current);
     camera.lookAt(pointer.x * 0.6, 0, z.current - 6);
-    actualRef.current = Math.min(proyectos.length - 1, Math.max(0, Math.round((4 - z.current - 3) / sep)));
+    actualRef.current = Math.min(proyectos.length - 1, Math.max(0, Math.round((4 - z.current - 9) / sep)));
   });
   return (
     <group>
@@ -115,7 +115,7 @@ function Corredor({ proyectos, progreso, actualRef }) {
         const lado = i % 2 ? 1 : -1;
         return (
           <Imagen key={p.id} tex={texturas[i]} ancho={4.4} alto={2.75} velRef={vel} color={1}
-            position={[lado * 3.7, (i % 3 - 1) * 0.35, -i * sep]} rotation={[0, -lado * 0.75, 0]} />
+            position={[lado * 3.7, (i % 3 - 1) * 0.35, -i * sep - 6]} rotation={[0, -lado * 0.75, 0]} />
         );
       })}
       {Array.from({ length: 40 }, (_, k) => (

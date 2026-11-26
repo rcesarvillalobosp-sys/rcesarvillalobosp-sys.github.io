@@ -10,7 +10,9 @@ const LINKEDIN = 'https://www.linkedin.com/in/ricardo-cesar-villalobos-perez-582
 const GITHUB = 'https://github.com/rcesarvillalobosp-sys';
 const EASE = [0.76, 0, 0.24, 1];
 const SUAVE = [0.22, 1, 0.36, 1];
-const CON_IMAGEN = PROYECTOS.filter(p => p.img);
+const CARRERA = PROYECTOS.filter(p => !p.otros && p.img);
+const OTROS = PROYECTOS.filter(p => p.otros);
+const CON_IMAGEN = CARRERA;
 const pad = n => String(n).padStart(2, '0');
 
 /* ---------- pantalla de carga ---------- */
@@ -55,7 +57,7 @@ function Interfaz() {
     <header className="ui mono">
       <a href="#inicio" className="ui__marca">RICARDO VILLALOBOS<span>/ TELECOMUNICACIONES</span></a>
       <nav>
-        {[['#trabajos', 'TRABAJOS'], ['#galeria', 'GALERÍA'], ['#perfil', 'PERFIL'], ['#contacto', 'CONTACTO']].map(([h, t], i) =>
+        {[['#trabajos', 'PROYECTOS'], ['#perfil', 'PERFIL'], ['#otros', 'OTROS']].map(([h, t], i) =>
           <a key={h} href={h}><sup>{pad(i + 1)}</sup>{t}</a>)}
       </nav>
       <div className="ui__reloj"><Reloj /></div>
@@ -65,14 +67,14 @@ function Interfaz() {
 }
 
 /* ---------- texto que entra por líneas ---------- */
-function Lineas({ texto, retraso = 0, className }) {
+function Lineas({ texto, retraso = 0, className, forzar = false }) {
   const ref = useRef(null);
   const visto = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   return (
     <span className={className} ref={ref} style={{ display: 'block' }}>
       {texto.split('\n').map((l, i) => (
         <span key={i} className="linea-mask">
-          <motion.span className="linea-in" initial={{ y: '110%' }} animate={visto ? { y: 0 } : { y: '110%' }}
+          <motion.span className="linea-in" initial={{ y: '110%' }} animate={visto || forzar ? { y: 0 } : { y: '110%' }}
             transition={{ duration: 1.1, ease: EASE, delay: retraso + i * 0.09 }}>{l}</motion.span>
         </span>
       ))}
@@ -89,11 +91,11 @@ function Hero({ listo }) {
   return (
     <section id="inicio" className="hero" ref={ref} onMouseMove={e => setMx({ x: e.clientX / innerWidth - 0.5, y: e.clientY / innerHeight - 0.5 })}>
       <div className="hero__meta mono">
-        <span>(01)</span><span>INGENIERÍA DE TELECOMUNICACIONES</span><span>4G · 5G · FIBRA · RF</span>
+        <span>EGRESADO DE INGENIERÍA EN TELECOMUNICACIONES</span><span>UNIVERSIDAD NACIONAL DE SAN AGUSTÍN DE AREQUIPA</span><span>2020 — 2024</span>
       </div>
       {listo && <>
         <h1 className="hero__titulo">
-          <Lineas texto={'RICARDO\nVILLALOBOS'} />
+          <Lineas texto={'RICARDO\nVILLALOBOS'} forzar />
         </h1>
         <motion.div className="hero__foto" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }}
           transition={{ duration: 1.4, ease: EASE, delay: 0.2 }} style={{ x: mx.x * -14, y: mx.y * -10 }}>
@@ -101,8 +103,8 @@ function Hero({ listo }) {
           <span className="hero__foto-etq mono">R.V.P — 2026</span>
         </motion.div>
         <motion.p className="hero__texto" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: SUAVE, delay: 0.8 }}>
-          Técnico en telecomunicaciones. Instalo y pongo en servicio <b>redes 4G LTE y 5G NR</b>, trabajo en <b>torres</b> y
-          <b> fibra óptica</b>, integro <b>radios Motorola</b> y desarrollo herramientas de software para ingeniería RF.
+          <b>Egresado de Ingeniería en Telecomunicaciones</b> (UNSA). Experiencia en campo con <b>4G/5G</b>, equipos <b>Huawei</b>, <b>torres</b>,{' '}
+          <b>fibra óptica</b> y <b>radios y repetidoras Motorola</b>; desarrollo herramientas de software para ingeniería RF y redes.
         </motion.p>
         <motion.a href="#trabajos" className="hero__bajar mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
           DESLIZA PARA EXPLORAR <span>↓</span></motion.a>
@@ -124,9 +126,9 @@ function Trabajos({ onAbrir }) {
     scrollTo({ top: top + (i / (CON_IMAGEN.length - 1)) * alto + 2, behavior: 'smooth' });
   };
   return (
-    <section id="trabajos" className="trabajos" ref={ref} style={{ height: `${CON_IMAGEN.length * 55 + 100}vh` }}>
+    <section id="trabajos" className="trabajos" ref={ref} style={{ height: `${CON_IMAGEN.length * 42 + 100}vh` }}>
       <div className="trabajos__fijo">
-        <div className="trabajos__cab mono"><span>(02)</span><span>TRABAJOS SELECCIONADOS</span><span>{pad(activo + 1)} / {pad(CON_IMAGEN.length)}</span></div>
+        <div className="trabajos__cab mono"><span>(01)</span><span>PROYECTOS DE TELECOMUNICACIONES E INGENIERÍA</span><span>{pad(activo + 1)} / {pad(CON_IMAGEN.length)}</span></div>
         <ol className="trabajos__indice mono">
           {CON_IMAGEN.map((x, i) => (
             <li key={x.id} className={i === activo ? 'activo' : ''} onClick={() => irA(i)}>
@@ -160,9 +162,8 @@ function Galeria() {
       <div className="galeria__fijo">
         <Suspense fallback={null}><Tunel proyectos={CON_IMAGEN} progreso={scrollYProgress} actualRef={actualRef} /></Suspense>
         <div className="galeria__ui mono">
-          <span>(03) GALERÍA</span>
+          <span>(02) GALERÍA</span>
           <span className="galeria__titulo">{pad(actual + 1)} — {p.t.toUpperCase()}</span>
-          <span>{p.tags.slice(0, 3).join(' · ').toUpperCase()}</span>
         </div>
         <div className="galeria__lema"><Lineas texto={'INGENIERÍA QUE\nSE INSTALA EN CAMPO'} /></div>
       </div>
@@ -174,7 +175,7 @@ function Galeria() {
 function Perfil() {
   return (
     <section id="perfil" className="perfil">
-      <div className="perfil__cab mono"><span>(04)</span><span>PERFIL</span><span>2024 — 2026</span></div>
+      <div className="perfil__cab mono"><span>(03)</span><span>PERFIL</span><span>2024 — 2026</span></div>
       <h2 className="perfil__titulo"><Lineas texto={'TRES AÑOS EN CAMPO:\nRADIO, MÓVIL Y FIBRA.'} /></h2>
       <div className="exp">
         {EXPERIENCIA.map((e, i) => (
@@ -194,30 +195,10 @@ function Perfil() {
           </motion.div>
         ))}
       </div>
-      <div className="formacion mono">
-        <div><span>FORMACIÓN</span>INGENIERÍA EN TELECOMUNICACIONES — UNIVERSIDAD NACIONAL DE SAN AGUSTÍN DE AREQUIPA · 2020–2024</div>
-        <div><span>CURSOS</span>ESTÁNDARES DE SEGURIDAD «REGLAS PARA VIVIR» — TECUSP · LPX — MOTOROLA SOLUTIONS</div>
+      <div className="formacion">
+        <div><span className="mono">FORMACIÓN</span><b>Ingeniería en Telecomunicaciones</b> — egresado<br />Universidad Nacional de San Agustín de Arequipa · 2020 – 2024</div>
+        <div><span className="mono">CURSOS</span>Estándares de Seguridad «Reglas para Vivir» — TECUSP<br />LPX — Motorola Solutions</div>
       </div>
-    </section>
-  );
-}
-
-/* ---------- contacto a pantalla completa ---------- */
-function Contacto() {
-  const palabras = ['4G LTE', '5G NR', 'FIBRA ÓPTICA', 'TORRES', 'RADIO MOTOROLA', 'INGENIERÍA RF', 'REDES'];
-  return (
-    <section id="contacto" className="contacto">
-      <div className="contacto__ruido" aria-hidden="true" />
-      <div className="contacto__cab mono"><span>(05)</span><span>CONTACTO</span><span>DISPONIBLE · 2026</span></div>
-      <h2 className="contacto__titulo"><Lineas texto={'HABLEMOS DE\nTU PRÓXIMO\nPROYECTO'} /></h2>
-      <div className="contacto__links mono">
-        <a href={LINKEDIN} target="_blank" rel="noopener">LINKEDIN ↗</a>
-        <a href={GITHUB} target="_blank" rel="noopener">GITHUB ↗</a>
-      </div>
-      <div className="cinta" aria-hidden="true">
-        <div className="cinta__pista">{[...palabras, ...palabras, ...palabras].map((t, i) => <span key={i}>{t} <i>✦</i></span>)}</div>
-      </div>
-      <footer className="pie mono"><span>© 2026 RICARDO VILLALOBOS PEREZ</span><span>AREQUIPA — PERÚ</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
     </section>
   );
 }
@@ -253,16 +234,16 @@ function Ficha({ p, onCerrar }) {
   );
 }
 
-/* ---------- índice completo ---------- */
-function Indice({ onAbrir }) {
+/* ---------- otros proyectos (fuera del área de telecomunicaciones) ---------- */
+function Otros({ onAbrir }) {
   return (
-    <section className="indice">
-      <div className="perfil__cab mono"><span>(—)</span><span>ÍNDICE DE PROYECTOS</span><span>{pad(PROYECTOS.length)} TRABAJOS</span></div>
-      {PROYECTOS.map((p, i) => (
+    <section id="otros" className="indice">
+      <div className="perfil__cab mono"><span>(04)</span><span>OTROS PROYECTOS DE SOFTWARE</span><span>{pad(OTROS.length)}</span></div>
+      {OTROS.map((p, i) => (
         <motion.button key={p.id} className="indice__fila" onClick={() => onAbrir(p)} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-          viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 6) * 0.04 }}>
+          viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.05 }}>
           <span className="mono">{pad(i + 1)}</span><span className="indice__t">{p.t}</span>
-          <span className="mono indice__s">{p.sub.toUpperCase()}</span><span className="mono">{p.links.codigo ? 'PÚBLICO' : 'PRIVADO'} →</span>
+          <span className="mono indice__s">{p.sub.toUpperCase()}</span><span className="mono">VER →</span>
           {p.img && <img className="indice__prev" src={p.img} alt="" loading="lazy" />}
         </motion.button>
       ))}
@@ -270,9 +251,23 @@ function Indice({ onAbrir }) {
   );
 }
 
+function Pie() {
+  return (
+    <footer className="pie mono">
+      <span>© 2026 RICARDO VILLALOBOS PEREZ</span>
+      <span className="pie__links">
+        <a href={LINKEDIN} target="_blank" rel="noopener">LINKEDIN ↗</a>
+        <a href={GITHUB} target="_blank" rel="noopener">GITHUB ↗</a>
+      </span>
+      <a href="#inicio">VOLVER ARRIBA ↑</a>
+    </footer>
+  );
+}
+
 export default function App() {
   const [listo, setListo] = useState(false);
-  const [abierto, setAbierto] = useState(null);
+  const [abierto, setAbiertoE] = useState(null);
+  const setAbierto = p => { document.body.style.cursor = ''; setAbiertoE(p); };
   useEffect(() => { document.body.style.overflow = listo ? '' : 'hidden'; }, [listo]);
   return (
     <>
@@ -283,9 +278,9 @@ export default function App() {
         <Trabajos onAbrir={setAbierto} />
         <Galeria />
         <Perfil />
-        <Indice onAbrir={setAbierto} />
-        <Contacto />
+        <Otros onAbrir={setAbierto} />
       </main>
+      <Pie />
       <AnimatePresence>{abierto && <Ficha key={abierto.id} p={abierto} onCerrar={() => setAbierto(null)} />}</AnimatePresence>
     </>
   );
