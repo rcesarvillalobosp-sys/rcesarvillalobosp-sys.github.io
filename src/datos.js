@@ -115,10 +115,13 @@ export const PROYECTOS = [
 
 export const EXPERIENCIA = [
   { anio: '2026', puesto: 'Técnico de Telecomunicaciones — Torres e infraestructura', emp: 'SOFTEL',
+    fotos: [{ img: '/img/ref/torre-celular.webp', pie: "Torre autosoportada con antenas sectoriales y enlaces de microondas: el tipo de estructura donde se realizan montajes con trabajo en altura.", credito: "Cvmontuy · CC BY-SA 4.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:Cell_Tower_Ciudad_del_Carmen2020.jpg' }],
     items: ['Montaje de antenas, radios y accesorios en torres con trabajo en altura.', 'Tendido y conexión de fibra óptica entre torre y gabinetes.', 'Liderazgo y compañerismo en cuadrilla para cumplir plazos con seguridad.'] },
   { anio: '2025', puesto: 'Técnico de Instalación — 4G / 5G', emp: 'GEESEBE S.R.L.',
+    fotos: [{ img: '/img/ref/rrh-lte.webp', pie: "Unidad de radio remota (RRU) de una estación LTE: se instala junto a las antenas y se conecta a la banda base mediante fibra óptica.", credito: "OxfordScience · CC BY-SA 4.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:CableFree_LTE_Remote_Radio_Head_(RRH).jpg' }],
     items: ['Instalación y puesta en servicio de equipos Huawei 4G LTE y 5G NR.', 'Montaje de antenas sectoriales y RRU/AAU, jumpers y enlaces de fibra.', 'Pruebas de verificación y documentación de cierre.'] },
   { anio: '2024', puesto: 'Técnico en Telecomunicaciones', emp: 'PERU MOBILE TELECOM S.A.C. · para Sociedad Minera Cerro Verde',
+    fotos: [{ img: '/img/ref/xpr4550.webp', pie: "Radio móvil Motorola serie XPR con micrófono de mano, como las instaladas en camionetas, buses y minivans.", credito: "BH-781 · CC BY-SA 4.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:XPR_4550.jpg' }, { img: '/img/ref/motorola-dr3000.webp', pie: "Repetidora Motorola en rack: recibe y retransmite para ampliar el alcance de la red de radio.", credito: "Gonzosft · CC BY 3.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:Motorola-DR3000.jpg' }, { img: '/img/ref/gp340.webp', pie: "Radio portátil Motorola GP340 en su cargador, usada por el personal en campo.", credito: "Englishsquare.pl Sp. z o.o. · CC BY-SA 3.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:GP340.jpg' }],
     items: ['Instalación de antenas y radios Motorola en camionetas, buses y minivans de transporte de personal minero.', 'Instalación y configuración de repetidoras Motorola.', 'Configuración y optimización de radiocomunicaciones.', 'Mantenimiento, diagnóstico y reparación de equipos Tx/Rx.'] },
 ];
 

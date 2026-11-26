@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useProgress } from '@react-three/drei';
 import { COMPETENCIAS, EXPERIENCIA, PROYECTOS } from './datos.js';
+import { GALERIAS } from './galerias.js';
 
 const Carrusel = lazy(() => import('./Escenas.jsx').then(m => ({ default: m.Carrusel })));
 const Tunel = lazy(() => import('./Escenas.jsx').then(m => ({ default: m.Tunel })));
@@ -182,8 +183,20 @@ function Perfil() {
           <motion.article key={e.emp} className="exp__fila" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.9, ease: SUAVE, delay: i * 0.08 }}>
             <span className="exp__anio">{e.anio}</span>
-            <div><h3>{e.puesto}</h3><div className="exp__emp mono">{e.emp}</div></div>
-            <ul>{e.items.map(t => <li key={t}>{t}</li>)}</ul>
+            <div>
+              <h3>{e.puesto}</h3><div className="exp__emp mono">{e.emp}</div>
+              <ul>{e.items.map(t => <li key={t}>{t}</li>)}</ul>
+            </div>
+            <div className={`exp__fotos exp__fotos--${(e.fotos || []).length}`}>
+              {(e.fotos || []).map(f => (
+                <figure key={f.img} className="exp__foto">
+                  <div className="exp__marco"><motion.img src={f.img} alt={f.pie} loading="lazy"
+                    initial={{ scale: 1.15 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: SUAVE }} />
+                    <span className="exp__ref mono">REFERENCIA</span></div>
+                  <figcaption>{f.pie}<a className="exp__cred mono" href={f.url} target="_blank" rel="noopener">FOTO: {f.credito}</a></figcaption>
+                </figure>
+              ))}
+            </div>
           </motion.article>
         ))}
       </div>
@@ -230,7 +243,29 @@ function Ficha({ p, onCerrar }) {
           </div>
         </motion.div>
       </div>
+      <Como p={p} />
     </motion.div>
+  );
+}
+
+function Como({ p }) {
+  const pasos = (GALERIAS[p.id] || []).filter(g => g.img !== p.img);
+  if (!pasos.length) return null;
+  return (
+    <section className="como">
+      <div className="como__cab mono"><span>CÓMO FUNCIONA POR DENTRO</span><span>{pad(pasos.length)} VISTAS</span></div>
+      {pasos.map((g, i) => (
+        <motion.article key={g.img} className={`como__paso ${i % 2 ? 'como__paso--inv' : ''}`}
+          initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.9, ease: SUAVE }}>
+          <div className="como__texto">
+            <span className="como__num">{pad(i + 1)}</span>
+            <h3>{g.t}</h3>
+            <p>{g.d}</p>
+          </div>
+          <div className="como__img"><img src={g.img} alt={g.t} loading="lazy" /></div>
+        </motion.article>
+      ))}
+    </section>
   );
 }
 
