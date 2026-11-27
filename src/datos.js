@@ -131,5 +131,5 @@ export const COMPETENCIAS = [
   ['Fibra óptica', ['Tendido', 'Conectorización', 'Enlaces CPRI', 'GPON']],
   ['Radiocomunicación', ['Equipos MOTOROLA', 'Sitios repetidores', 'Energía solar y baterías', 'Filtros RF y amplificadores', 'Gabinetes', 'VHF / UHF']],
   ['Ingeniería RF', ['Radioenlaces', 'Fresnel', 'RSRP · RSRQ · SINR', 'Carta de Smith']],
-  ['Software', ['Python', 'TypeScript', 'React', 'Linux', 'AutoCAD', 'Git']],
+  ['Software e IA', ['Python', 'TypeScript', 'React', 'Linux', 'AutoCAD', 'Git', 'IA para automatización', 'Agentes y MCP']],
 ];
