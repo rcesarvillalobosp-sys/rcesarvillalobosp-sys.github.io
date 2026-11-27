@@ -304,7 +304,16 @@ function Pie() {
 export default function App() {
   const [listo, setListo] = useState(false);
   const [abierto, setAbiertoE] = useState(null);
-  const setAbierto = p => { document.body.style.cursor = ''; setAbiertoE(p); };
+  const setAbierto = p => {
+    document.body.style.cursor = ''; setAbiertoE(p);
+    history.replaceState(null, '', p ? `#p=${p.id}` : location.pathname + location.search);
+  };
+  useEffect(() => {
+    if (!listo) return;
+    const m = location.hash.match(/^#p=([\w-]+)/);
+    const p = m && PROYECTOS.find(x => x.id === m[1]);
+    if (p) setAbiertoE(p);
+  }, [listo]);
   useEffect(() => { document.body.style.overflow = listo ? '' : 'hidden'; }, [listo]);
   return (
     <>
