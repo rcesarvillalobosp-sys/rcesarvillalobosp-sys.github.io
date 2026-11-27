@@ -249,7 +249,7 @@ function Ficha({ p, onCerrar }) {
 }
 
 function Como({ p }) {
-  const pasos = (GALERIAS[p.id] || []).filter(g => g.img !== p.img);
+  const pasos = (GALERIAS[p.id] || []).filter(g => g.video || g.img !== p.img);
   if (!pasos.length) return null;
   return (
     <section className="como">
@@ -262,7 +262,9 @@ function Como({ p }) {
             <h3>{g.t}</h3>
             <p>{g.d}</p>
           </div>
-          <div className="como__img"><img src={g.img} alt={g.t} loading="lazy" /></div>
+          <div className="como__img">{g.video
+            ? <video src={g.video} poster={g.img} autoPlay muted loop playsInline controls preload="metadata" />
+            : <img src={g.img} alt={g.t} loading="lazy" />}</div>
         </motion.article>
       ))}
     </section>

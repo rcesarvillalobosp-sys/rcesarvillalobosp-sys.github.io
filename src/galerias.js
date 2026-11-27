@@ -37,6 +37,7 @@ export const GALERIAS = {
     { img: I('enlace-personal'), t: 'Personal y certificaciones', d: 'Técnicos de instalación y de planta externa con sus certificaciones; las vencidas o por vencer se resaltan para no asignar trabajo en altura sin habilitación.' },
   ],
   'security-vision': [
+    { video: '/video/security-vision-prueba.mp4', img: '/video/security-vision-prueba.webp', t: 'Prueba en vivo con mi cámara', d: 'Prueba propia realizada después de las validaciones: el sistema me detecta en tiempo real con casco, guantes y lentes de seguridad. Al quitarme el casco y los guantes, el motor de reglas confirma los incumplimientos («sin casco», «sin guantes») y los registra como incidentes en el panel.' },
     { img: I('sv-epp'), t: 'Detección de EPP', d: 'El modelo detecta a cada persona y su equipo de protección: casco, chaleco y botas, con un recuadro por elemento.' },
     { img: I('sv-tracking'), t: 'Seguimiento y reglas', d: 'Cada trabajador recibe un identificador que se mantiene entre fotogramas; el motor de reglas solo confirma un incumplimiento si persiste en el tiempo.' },
     { img: I('sv-incidente'), t: 'Incidente con evidencia', d: 'Cuando se confirma una falta (por ejemplo, sin guantes), se guarda la imagen anotada como evidencia firmada para revisión humana.' },

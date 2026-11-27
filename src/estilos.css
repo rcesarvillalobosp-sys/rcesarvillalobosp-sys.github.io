@@ -193,3 +193,5 @@ body::after { content: ''; position: fixed; inset: -50%; z-index: 90; pointer-ev
   .como__paso, .como__paso--inv { grid-template-columns: 1fr; gap: 16px; } .como__paso--inv .como__texto { order: 0; }
   .como__texto h3 { font-size: 26px; } .como__num { font-size: 44px; }
 }
+
+.como__img video { width: 100%; display: block; background: #000; }
