@@ -119,14 +119,14 @@ export const EXPERIENCIA = [
     items: ['Montaje de antenas, radios y accesorios en torres con trabajo en altura.', 'Tendido y conexión de fibra óptica entre torre y gabinetes.', 'Liderazgo y compañerismo en cuadrilla para cumplir plazos con seguridad.'] },
   { anio: '2025', puesto: 'Técnico de Redes Móviles', emp: 'GEESEBE S.R.L.',
     fotos: [{ img: '/img/ref/rrh-lte.webp', pie: "Unidad de radio remota (RRU) de una estación LTE: se instala junto a las antenas y se conecta a la banda base mediante fibra óptica.", credito: "OxfordScience · CC BY-SA 4.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:CableFree_LTE_Remote_Radio_Head_(RRH).jpg' }],
-    items: ['TSS y TSSR: levantamiento técnico del sitio e informe de site survey.', 'Expedientes técnicos: planos y propuestas de cambio de tecnología a 4G/5G.', 'Swap e instalación de equipos Huawei 4G LTE / 5G NR.', 'Puesta en servicio: verificación de parámetros dentro de rangos normales.'] },
+    items: ['TSS y TSSR: levantamiento técnico del sitio e informe de site survey.', 'Expedientes técnicos: planos y propuestas de cambio de tecnología a 4G/5G.', 'Swap e instalación de equipos Huawei 4G LTE / 5G NR.', 'Puesta en servicio: verificación de parámetros y registro de evidencias en la plataforma Huawei ISDP.'] },
   { anio: '2024', puesto: 'Técnico de Radiocomunicación', emp: 'PERU MOBILE TELECOM S.A.C. · para Sociedad Minera Cerro Verde',
     fotos: [{ img: '/img/ref/xpr4550.webp', pie: "Radio móvil Motorola serie XPR con micrófono de mano, como las instaladas en camionetas, buses y minivans.", credito: "BH-781 · CC BY-SA 4.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:XPR_4550.jpg' }, { img: '/img/ref/motorola-dr3000.webp', pie: "Repetidora Motorola en rack: recibe y retransmite para ampliar el alcance de la red de radio.", credito: "Gonzosft · CC BY 3.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:Motorola-DR3000.jpg' }, { img: '/img/ref/gp340.webp', pie: "Radio portátil Motorola GP340 en su cargador, usada por el personal en campo.", credito: "Englishsquare.pl Sp. z o.o. · CC BY-SA 3.0 · Wikimedia Commons", url: 'https://commons.wikimedia.org/wiki/File:GP340.jpg' }],
     items: ['Sistemas de radiocomunicación con equipos MOTOROLA: radios móviles, portátiles y repetidoras.', 'Sitios repetidores: integración de sistemas de energía solar, equipos de RF y monitoreo ambiental.', 'Gabinetes de telecomunicaciones: parte eléctrica y de telecomunicaciones.'] },
 ];
 
 export const COMPETENCIAS = [
-  ['Redes móviles', ['4G LTE', '5G NR', 'Equipos Huawei', 'RRU / AAU', 'Antenas sectoriales', 'Jumpers RF']],
+  ['Redes móviles', ['4G LTE', '5G NR', 'Equipos Huawei', 'Huawei ISDP', 'RRU / AAU', 'Antenas sectoriales', 'Jumpers RF']],
   ['Infraestructura', ['Torres', 'Trabajo en altura', 'Puesta a tierra', 'Seguridad']],
   ['Fibra óptica', ['Tendido', 'Conectorización', 'Enlaces CPRI', 'GPON']],
   ['Radiocomunicación', ['Equipos MOTOROLA', 'Sitios repetidores', 'Energía solar y baterías', 'Filtros RF y amplificadores', 'Gabinetes', 'VHF / UHF']],
