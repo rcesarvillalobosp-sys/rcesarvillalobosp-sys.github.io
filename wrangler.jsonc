@@ -1,0 +1,7 @@
+// Copia del portafolio en Cloudflare (gratis), además de GitHub Pages.
+// `npm run build` genera docs/; `npx wrangler deploy` lo sube.
+{
+  "name": "portafolio",
+  "compatibility_date": "2026-11-27",
+  "assets": { "directory": "./docs", "not_found_handling": "single-page-application" }
+}
