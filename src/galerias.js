@@ -36,6 +36,9 @@ export const GALERIAS = {
     { img: I('enlace-inventario'), t: 'Inventario por zona', d: 'Antenas, cable coaxial, fibra G.652D, conectores, baterías y EPP con stock mínimo, movimientos y transferencias entre almacenes.' },
     { img: I('enlace-personal'), t: 'Personal y certificaciones', d: 'Técnicos de instalación y de planta externa con sus certificaciones; las vencidas o por vencer se resaltan para no asignar trabajo en altura sin habilitación.' },
   ],
+  'wifi-presence': [
+    { img: '/img/wifi-presence.webp', t: 'El detector en acción (simulación)', d: 'El algoritmo real del firmware sobre un modelo de canal sintético: arriba, la amplitud de las 51 subportadoras; abajo, las puntuaciones de movimiento y de presencia con sus umbrales calibrados. Al caminar, el perfil ondula y se detecta movimiento; con la persona quieta, el perfil queda desplazado y se mantiene la presencia. Es una simulación, no medidas de campo.' },
+  ],
   'security-vision': [
     { video: '/video/security-vision-prueba.mp4', img: '/video/security-vision-prueba.webp', t: 'Prueba en vivo con mi cámara', d: 'Prueba propia realizada después de las validaciones: el sistema me detecta en tiempo real con casco, guantes y lentes de seguridad. Al quitarme el casco y los guantes, el motor de reglas confirma los incumplimientos («sin casco», «sin guantes») y los registra como incidentes en el panel.' },
     { img: I('sv-epp'), t: 'Detección de EPP', d: 'El modelo detecta a cada persona y su equipo de protección: casco, chaleco y botas, con un recuadro por elemento.' },
