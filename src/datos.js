@@ -49,9 +49,14 @@ export const PROYECTOS = [
   {
     id: 'wifi-presence', t: 'Presencia por Wi-Fi', sub: 'Detección de personas con el CSI de un ESP32', cat: ['rf', 'ing'], img: '/img/wifi-presence.webp',
     d: 'Un ESP32 detecta personas quietas o en movimiento midiendo cómo cambia el canal Wi-Fi (CSI) entre el router y la placa: turbulencia entre subportadoras, perfil de multitrayecto calibrado y decisión con histéresis.',
-    sirve: 'Encender luces o climatización según la ocupación real de una sala, sin cámaras ni sensores PIR, e integrarlo en Home Assistant por MQTT.',
+    sirve: 'Encender luces o climatización según la ocupación real de una sala, sin cámaras ni sensores PIR, e integrarlo en Home Assistant por MQTT. Se prueba sin hardware en el laboratorio virtual y se instala en una placa real desde el navegador.',
     tags: ['ESP32', 'CSI', 'ESP-IDF', 'C', 'MQTT', 'Home Assistant'],
-    links: { codigo: GH + 'esp32-wifi-presence', pdf: pdf('esp32-wifi-presence', 'docs/Presentacion-Deteccion-WiFi.pdf') },
+    links: {
+      codigo: GH + 'esp32-wifi-presence',
+      pdf: pdf('esp32-wifi-presence', 'docs/Presentacion-Deteccion-WiFi.pdf'),
+      demo: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/?ejemplo=presencia', demoTxt: 'Probar en el simulador',
+      demo2: 'https://rcesarvillalobosp-sys.github.io/esp32-wifi-presence/', demo2Txt: 'Instalar en mi ESP32',
+    },
   },
   {
     id: 'security-vision', t: 'Security Vision', sub: 'Video sobre IP con inteligencia artificial', cat: ['redes', 'ing'], img: '/img/security-vision.webp',

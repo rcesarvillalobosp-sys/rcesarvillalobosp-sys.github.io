@@ -238,6 +238,7 @@ function Ficha({ p, onCerrar }) {
           <div className="ficha__tags mono">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
           <div className="ficha__links mono">
             {p.links.demo && <a className="lleno" href={p.links.demo} target="_blank" rel="noopener">{(p.links.demoTxt || 'Abrir demo').toUpperCase()} ↗</a>}
+            {p.links.demo2 && <a href={p.links.demo2} target="_blank" rel="noopener">{p.links.demo2Txt.toUpperCase()} ↗</a>}
             {p.links.pdf && <a href={p.links.pdf} target="_blank" rel="noopener">DOCUMENTO PDF ↗</a>}
             {p.links.codigo ? <a href={p.links.codigo} target="_blank" rel="noopener">CÓDIGO ↗</a> : <span>CÓDIGO PRIVADO · A SOLICITUD</span>}
           </div>
