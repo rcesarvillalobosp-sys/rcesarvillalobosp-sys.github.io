@@ -54,7 +54,7 @@ export const PROYECTOS = [
     links: {
       codigo: GH + 'esp32-wifi-presence',
       pdf: pdf('esp32-wifi-presence', 'docs/Presentacion-Deteccion-WiFi.pdf'),
-      demo: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/?ejemplo=presencia', demoTxt: 'Probar en el simulador',
+      demo: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/?ejemplo=presencia&vista=sala', demoTxt: 'Probar en el simulador',
       demo2: 'https://presencia-wifi.rcesarvillalobosp.workers.dev/', demo2Txt: 'Instalar en mi ESP32',
     },
   },
