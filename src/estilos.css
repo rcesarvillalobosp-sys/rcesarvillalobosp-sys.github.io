@@ -129,6 +129,11 @@ body::after { content: ''; position: fixed; inset: -50%; z-index: 90; pointer-ev
 .ficha__d { font-size: 17px; color: #ddd; }
 .ficha__etq { color: var(--rojo); margin-top: 26px; }
 .ficha__texto p { color: #bdbec4; }
+.ficha__nota { font-size: 13.5px; color: #a9abb2; margin: 6px 0; }
+.ficha__res { margin: 10px 0; border-top: 1px solid rgba(255, 255, 255, .15); }
+.ficha__res div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); gap: 16px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+.ficha__res dt { color: #ddd; font-size: 14px; }
+.ficha__res dd { margin: 0; color: #fff; font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .ficha__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0; }
 .ficha__tags span { border: 1px solid rgba(255, 255, 255, .25); padding: 5px 10px; border-radius: 999px; }
 .ficha__links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }

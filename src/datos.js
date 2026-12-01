@@ -48,13 +48,24 @@ export const PROYECTOS = [
   },
   {
     id: 'wifi-presence', t: 'Presencia por Wi-Fi', sub: 'Detección de personas con el CSI de un ESP32', cat: ['rf', 'ing'], img: '/img/wifi-presence.webp',
-    d: 'Un ESP32 detecta personas quietas o en movimiento midiendo cómo cambia el canal Wi-Fi (CSI) entre el router y la placa: turbulencia entre subportadoras, perfil de multitrayecto calibrado y decisión con histéresis.',
-    sirve: 'Encender luces o climatización según la ocupación real de una sala, sin cámaras ni sensores PIR, e integrarlo en Home Assistant por MQTT. Se prueba sin hardware en el laboratorio virtual y se instala en una placa real desde el navegador.',
-    tags: ['ESP32', 'CSI', 'ESP-IDF', 'C', 'MQTT', 'Home Assistant'],
+    d: 'Firmware para un ESP32 que mide cómo cambia el canal Wi-Fi (CSI) entre el router y la placa e indica si hay alguien en la sala y si se mueve. Funciona con la sala vacía como referencia: la turbulencia entre subportadoras da el movimiento y el cambio del perfil de multitrayecto, la presencia. La decisión lleva histéresis. En el simulador se estudia además qué se puede saber con 4 a 8 ESP32: dónde está, cuánto mide y si es un adulto, un niño o un perro.',
+    sirve: 'Encender luces o climatización según la ocupación de una sala, sin cámaras ni sensores PIR, e integrarlo en Home Assistant por MQTT. Se instala en una placa real desde el navegador. En el simulador se ven, lado a lado, el cuerpo real y lo que dicen los datos, con cada respuesta junto al número que la justifica.',
+    resultados: {
+      nota: 'Medidos en el simulador con 8 ESP32 (modelo de canal propio, 3 semillas de ruido). Falta validarlos con hardware real.',
+      filas: [
+        ['¿Se mueve o está quieto?', '100 % de aciertos'],
+        ['Adulto frente a niño o perro, por la altura', '98–100 %, altura del adulto ±5 cm'],
+        ['Niño o perro, quieto, por el ritmo respiratorio', '98–100 %'],
+        ['Posición de alguien quieto, por la sombra del RSSI', 'error medio 0,7 m (máx. 1,1 m)'],
+        ['De 1 a 4 ESP32 en malla, caminando (2D)', 'cobertura 15 → 100 %, error 1,4 → 0,9 m'],
+      ],
+      limite: 'Caminando no se distingue un niño de un perro (solo «pequeño»), y en la realidad sus ritmos respiratorios pueden solaparse. El firmware real usa una placa y da presencia y movimiento, no posición ni tipo.',
+    },
+    tags: ['ESP32', 'CSI', 'RSSI', 'Tomografía', 'C', 'MQTT', 'Home Assistant'],
     links: {
       codigo: GH + 'esp32-wifi-presence',
       pdf: pdf('esp32-wifi-presence', 'docs/Presentacion-Deteccion-WiFi.pdf'),
-      demo: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/?ejemplo=presencia&vista=sala', demoTxt: 'Probar en el simulador',
+      demo: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/?ejemplo=presencia&vista=3d', demoTxt: 'Ver la sala en 3D',
       demo2: 'https://presencia-wifi.rcesarvillalobosp.workers.dev/', demo2Txt: 'Instalar en mi ESP32',
     },
   },

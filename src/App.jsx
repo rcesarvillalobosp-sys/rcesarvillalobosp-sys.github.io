@@ -235,6 +235,16 @@ function Ficha({ p, onCerrar }) {
           <p className="ficha__d">{p.d}</p>
           <div className="mono ficha__etq">PARA QUÉ SIRVE</div>
           <p>{p.sirve}</p>
+          {p.resultados && (
+            <>
+              <div className="mono ficha__etq">RESULTADOS</div>
+              <p className="ficha__nota">{p.resultados.nota}</p>
+              <dl className="ficha__res">
+                {p.resultados.filas.map(([q, v]) => <div key={q}><dt>{q}</dt><dd>{v}</dd></div>)}
+              </dl>
+              <p className="ficha__nota">{p.resultados.limite}</p>
+            </>
+          )}
           <div className="ficha__tags mono">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
           <div className="ficha__links mono">
             {p.links.demo && <a className="lleno" href={p.links.demo} target="_blank" rel="noopener">{(p.links.demoTxt || 'Abrir demo').toUpperCase()} ↗</a>}
