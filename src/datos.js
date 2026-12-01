@@ -56,7 +56,7 @@ export const PROYECTOS = [
         ['¿Se mueve o está quieto?', '100 % de aciertos'],
         ['Adulto frente a niño o perro, por la altura', '98–100 %, altura del adulto ±5 cm'],
         ['Niño o perro, quieto, por el ritmo respiratorio', '98–100 %'],
-        ['Posición de alguien quieto, por la sombra del RSSI', 'error medio 0,7 m (máx. 1,1 m)'],
+        ['Posición: nube de probabilidad (filtro de Bayes)', 'quieto ≈ 0,7 m, caminando ≈ 1 m; dentro del anillo ≈ 2 de cada 3 veces'],
         ['De 1 a 4 ESP32 en malla, caminando (2D)', 'cobertura 15 → 100 %, error 1,4 → 0,9 m'],
       ],
       limite: 'Caminando no se distingue un niño de un perro (solo «pequeño»), y en la realidad sus ritmos respiratorios pueden solaparse. El firmware real usa una placa y da presencia y movimiento, no posición ni tipo.',
