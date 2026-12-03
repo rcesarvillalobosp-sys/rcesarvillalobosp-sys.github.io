@@ -133,15 +133,15 @@ function Trabajos({ onAbrir }) {
         <ol className="trabajos__indice mono">
           {CON_IMAGEN.map((x, i) => (
             <li key={x.id} className={i === activo ? 'activo' : ''} onClick={() => irA(i)}>
-              <span>{pad(i + 1)}</span>{x.t.toUpperCase()}
+              <span>{pad(i + 1)}</span><em>{x.que.toUpperCase()}<small>{x.t.toUpperCase()}</small></em>
             </li>
           ))}
         </ol>
         <div className="trabajos__lienzo"><Suspense fallback={null}><Carrusel proyectos={CON_IMAGEN} progreso={scrollYProgress} activoRef={activoRef} onAbrir={onAbrir} /></Suspense></div>
         <div className="trabajos__info">
           <motion.div key={p.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: SUAVE }}>
-            <div className="mono trabajos__sub">{p.sub.toUpperCase()}</div>
-            <h3>{p.t}</h3>
+            <h3>{p.que}</h3>
+            <div className="mono trabajos__sub">{p.t.toUpperCase()}</div>
             <p>{p.d}</p>
             <button className="enlace mono" onClick={() => onAbrir(p)}>VER PROYECTO →</button>
           </motion.div>
@@ -164,7 +164,7 @@ function Galeria() {
         <Suspense fallback={null}><Tunel proyectos={CON_IMAGEN} progreso={scrollYProgress} actualRef={actualRef} /></Suspense>
         <div className="galeria__ui mono">
           <span>(02) GALERÍA</span>
-          <span className="galeria__titulo">{pad(actual + 1)} — {p.t.toUpperCase()}</span>
+          <span className="galeria__titulo">{pad(actual + 1)} — {p.que.toUpperCase()} · {p.t.toUpperCase()}</span>
         </div>
         <div className="galeria__lema"><Lineas texto={'INGENIERÍA QUE\nSE INSTALA EN CAMPO'} /></div>
       </div>
@@ -231,7 +231,8 @@ function Ficha({ p, onCerrar }) {
           {p.img ? <img src={p.img} alt={`Captura de ${p.t}`} /> : <div className="portada">{p.t}</div>}
         </motion.div>
         <motion.div className="ficha__texto" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: SUAVE, delay: 0.45 }}>
-          <h2>{p.t}</h2>
+          <h2>{p.que}</h2>
+          <div className="mono ficha__nombre">{p.t.toUpperCase()}</div>
           <p className="ficha__d">{p.d}</p>
           <div className="mono ficha__etq">PARA QUÉ SIRVE</div>
           <p>{p.sirve}</p>
@@ -290,7 +291,7 @@ function Otros({ onAbrir }) {
       {OTROS.map((p, i) => (
         <motion.button key={p.id} className="indice__fila" onClick={() => onAbrir(p)} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
           viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.05 }}>
-          <span className="mono">{pad(i + 1)}</span><span className="indice__t">{p.t}</span>
+          <span className="mono">{pad(i + 1)}</span><span className="indice__t">{p.que}<small className="mono">{p.t.toUpperCase()}</small></span>
           <span className="mono indice__s">{p.sub.toUpperCase()}</span><span className="mono">VER →</span>
           {p.img && <img className="indice__prev" src={p.img} alt="" loading="lazy" />}
         </motion.button>
