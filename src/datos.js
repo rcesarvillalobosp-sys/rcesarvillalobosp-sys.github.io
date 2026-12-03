@@ -11,13 +11,7 @@ export const CATEGORIAS = [
 ];
 
 export const PROYECTOS = [
-  {
-    id: 'rf-workbench', t: 'RF Engineering Workbench', sub: 'Análisis y diseño de sistemas de radiofrecuencia', cat: ['rf'], img: '/img/rf-workbench.webp', destacado: true,
-    d: 'Carta de Smith interactiva, adaptación de impedancias, líneas de transmisión, parámetros S, calibración, TDR y conexión a analizadores vectoriales.',
-    sirve: 'Diseñar redes de adaptación de antenas y amplificadores, estudiar líneas y parámetros S, y preparar o interpretar mediciones con NanoVNA, LibreVNA o equipos SCPI.',
-    tags: ['Carta de Smith', 'Parámetros S', 'VNA', 'Python', 'Electron'],
-    links: { codigo: GH + 'rf-engineering-workbench', pdf: pdf('rf-engineering-workbench', 'docs/Presentacion-RF-Engineering-Workbench.pdf'), demo: GH + 'rf-engineering-workbench-releases/releases/latest', demoTxt: 'Descargar' },
-  },
+  // Ordenados de mayor a menor relación con la carrera (telecomunicaciones: RF, redes móviles, campo).
   {
     id: 'radio-mobile', t: 'Radio Mobile NG', sub: 'Planificación de radioenlaces y cobertura', cat: ['rf', 'movil'], img: '/img/radio-mobile.webp', destacado: true,
     d: 'Radioenlaces, coberturas, interferencia y disponibilidad con Longley-Rice (ITM), Hata y recomendaciones UIT-R sobre terreno Copernicus de 30 m.',
@@ -33,18 +27,25 @@ export const PROYECTOS = [
     links: { codigo: GH + 'rf-drive-analyzer', pdf: pdf('rf-drive-analyzer', 'docs/RF-Drive-Analyzer.pdf') },
   },
   {
-    id: 'ncc', t: 'Network Command Center', sub: 'Gestión de routers y switches multimarca', cat: ['redes'], img: '/img/ncc.webp', destacado: true,
-    d: 'Inventario, puertos, tráfico, diagnóstico, comandos con respaldo previo y auditoría de seguridad para MikroTik, Cisco, Huawei y SNMP.',
-    sirve: 'Saber qué hay conectado en la red, detectar configuraciones inseguras y aplicar cambios sin riesgo de dejar la red fuera de servicio.',
-    tags: ['MikroTik', 'Cisco', 'Huawei', 'SNMP', 'FastAPI', 'React'],
-    links: { codigo: GH + 'network-command-center', pdf: pdf('network-command-center', 'docs/Network-Command-Center.pdf') },
-  },
-  {
     id: 'enlace', t: 'Enlace de Campo', sub: 'Operaciones de campo en telecomunicaciones', cat: ['campo'], img: '/img/enlace.webp',
     d: 'Checklists guiados de empalme de fibra, ONT GPON, torres y sitios con mediciones validadas; manuales, certificaciones de altura e inventario por zona.',
     sirve: 'Organizar y auditar el trabajo de las cuadrillas: qué se instaló, con qué mediciones, quién lo hizo y con qué material.',
     tags: ['Fibra óptica', 'GPON', 'Torres', 'Trabajo en altura'],
     links: { codigo: GH + 'enlace-de-campo', pdf: pdf('enlace-de-campo', 'docs/Enlace-de-Campo.pdf'), demo: 'https://rcesarvillalobosp-sys.github.io/enlace-de-campo/' },
+  },
+  {
+    id: 'rf-workbench', t: 'RF Engineering Workbench', sub: 'Análisis y diseño de sistemas de radiofrecuencia', cat: ['rf'], img: '/img/rf-workbench.webp', destacado: true,
+    d: 'Carta de Smith interactiva, adaptación de impedancias, líneas de transmisión, parámetros S, calibración, TDR y conexión a analizadores vectoriales.',
+    sirve: 'Diseñar redes de adaptación de antenas y amplificadores, estudiar líneas y parámetros S, y preparar o interpretar mediciones con NanoVNA, LibreVNA o equipos SCPI.',
+    tags: ['Carta de Smith', 'Parámetros S', 'VNA', 'Python', 'Electron'],
+    links: { codigo: GH + 'rf-engineering-workbench', pdf: pdf('rf-engineering-workbench', 'docs/Presentacion-RF-Engineering-Workbench.pdf'), demo: GH + 'rf-engineering-workbench-releases/releases/latest', demoTxt: 'Descargar' },
+  },
+  {
+    id: 'ncc', t: 'Network Command Center', sub: 'Gestión de routers y switches multimarca', cat: ['redes'], img: '/img/ncc.webp', destacado: true,
+    d: 'Inventario, puertos, tráfico, diagnóstico, comandos con respaldo previo y auditoría de seguridad para MikroTik, Cisco, Huawei y SNMP.',
+    sirve: 'Saber qué hay conectado en la red, detectar configuraciones inseguras y aplicar cambios sin riesgo de dejar la red fuera de servicio.',
+    tags: ['MikroTik', 'Cisco', 'Huawei', 'SNMP', 'FastAPI', 'React'],
+    links: { codigo: GH + 'network-command-center', pdf: pdf('network-command-center', 'docs/Network-Command-Center.pdf') },
   },
   {
     id: 'wifi-presence', t: 'Presencia por Wi-Fi', sub: 'Detección de personas con el CSI de un ESP32', cat: ['rf', 'ing'], img: '/img/wifi-presence.webp',
@@ -67,6 +68,29 @@ export const PROYECTOS = [
       pdf: pdf('esp32-wifi-presence', 'docs/Presentacion-Deteccion-WiFi.pdf'),
       demo: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/?ejemplo=presencia&vista=3d', demoTxt: 'Ver la sala en 3D',
       demo2: 'https://presencia-wifi.rcesarvillalobosp.workers.dev/', demo2Txt: 'Instalar en mi ESP32',
+    },
+  },
+  {
+    id: 'proteo', t: 'Proteo · ESP32 Virtual Lab', sub: 'Robot transformable de ruedas y patas con física real', cat: ['ing'], img: '/img/proteo.webp',
+    d: 'Laboratorio de electrónica con ESP32 en el navegador (simulación eléctrica propia, firmware MicroPython y Arduino real, red Wi-Fi/MQTT) y, dentro de él, Proteo: un robot que se equilibra sobre dos ruedas, rueda sobre cuatro o sobre tres con una pata levantada, gatea, trota y se levanta solo. Física Rapier a 480 pasos por segundo; el control solo usa encoders, IMU y células de carga.',
+    sirve: 'Diseñar y probar control de robots y firmware de ESP32 sin hardware: cada modo tiene pruebas automáticas y lo que no funciona está documentado.',
+    resultados: {
+      nota: 'Medidos en simulación, con 319 pruebas automáticas (pasan 317, 2 omitidas). Falta probarlo en un robot físico.',
+      filas: [
+        ['Trote a cuatro patas', '0,84 m/s; cruza cuestas de 20°'],
+        ['Sobre tres ruedas, una mano levantada', '0,8 m/s girando; margen 3,4 cm'],
+        ['Sobre tres ruedas, un pie levantado', '1 m/s girando'],
+        ['Gateo', 'escalones de hasta 6 cm sin golpes'],
+        ['IA que elige el modo', '30 de 30 terrenos cruzados'],
+      ],
+      limite: 'Andar a tres patas todavía no: con dos apoyos durante el paso el robot cae. Los saltos son solo verticales y parado.',
+    },
+    tags: ['Robótica', 'Control', 'ESP32', 'Física', 'TypeScript', 'Three.js'],
+    links: {
+      codigo: GH + 'esp32-virtual-lab',
+      pdf: pdf('esp32-virtual-lab', 'docs/ESP32-Virtual-Lab-y-Proteo-avances.pdf'),
+      demo: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/?ejemplo=proteo', demoTxt: 'Probar Proteo',
+      demo2: 'https://esp32-virtual-lab.rcesarvillalobosp.workers.dev/', demo2Txt: 'Abrir el laboratorio',
     },
   },
   {

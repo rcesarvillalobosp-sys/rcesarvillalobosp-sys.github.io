@@ -39,6 +39,16 @@ export const GALERIAS = {
   'wifi-presence': [
     { img: '/img/wifi-presence.webp', t: 'El detector en acción (simulación)', d: 'El algoritmo real del firmware sobre un modelo de canal sintético: arriba, la amplitud de las 51 subportadoras; abajo, las puntuaciones de movimiento y de presencia con sus umbrales calibrados. Al caminar, el perfil ondula y se detecta movimiento; con la persona quieta, el perfil queda desplazado y se mantiene la presencia. Es una simulación, no medidas de campo.' },
   ],
+  'proteo': [
+    { img: I('lab-tres'), t: 'Sobre tres ruedas', d: 'Con la mano izquierda levantada sigue rodando sobre las otras tres. Antes recoloca los pies con un paso cada uno, para que el centro de masa quede dentro del triángulo: 3,4 cm de margen, 2 N en la rueda libre (ruido de la célula de carga).' },
+    { img: I('lab-trote'), t: 'Trote a cuatro patas', d: 'Las patas van por parejas en diagonal. El panel muestra la pareja en el aire, el medio ciclo (0,3 s, más corto al correr) y la pendiente que estima con las patas apoyadas.' },
+    { img: I('lab-colina'), t: 'Cuatro ruedas con suspensión activa', d: 'Cada esquina se alarga o acorta con la cinemática inversa de su brazo o pierna para nivelar el cuerpo y repartir la carga, medida por las células de carga de las ruedas.' },
+    { img: I('lab-dos'), t: 'Equilibrio sobre dos ruedas', d: 'Péndulo invertido con control LQR: inclinación por IMU y encoders, ganancias de la ecuación de Riccati con las masas del modelo, par de rueda limitado por la curva del motor.' },
+    { img: I('lab-proteo0'), t: 'En el banco', d: 'De pie sobre las zapatas: cada junta va a su ángulo con su lazo de impedancia y su par limitado. Panel de energía (batería 6S), temperatura de motores y recorrido de cada articulación.' },
+    { img: I('lab-sala3d'), t: 'Presencia por Wi-Fi con 8 ESP32', d: 'En el mismo laboratorio: a la izquierda lo que pasa en la sala, a la derecha solo lo que dicen los datos del CSI y el RSSI, con cada respuesta junto al número que la justifica.' },
+    { img: I('lab-banco'), t: 'El banco de electrónica', d: 'ESP32, protoboard, fuente de laboratorio y motor DC por PWM con MOSFET. Las tensiones de cada nodo salen de un solucionador nodal propio y el firmware real corre acoplado al circuito.' },
+    { img: I('lab-arana'), t: 'El primer robot: hexápodo', d: 'Precursor de Proteo: 18 servos con par real, IA entrenada y firmware C++ del ESP32 en cosimulación con la física. Se cambió de diseño porque en suelo blando se hundía.' },
+  ],
   'security-vision': [
     { video: '/video/security-vision-prueba.mp4', img: '/video/security-vision-prueba.webp', t: 'Prueba en vivo con mi cámara', d: 'Prueba propia realizada después de las validaciones: el sistema me detecta en tiempo real con casco, guantes y lentes de seguridad. Al quitarme el casco y los guantes, el motor de reglas confirma los incumplimientos («sin casco», «sin guantes») y los registra como incidentes en el panel.' },
     { img: I('sv-epp'), t: 'Detección de EPP', d: 'El modelo detecta a cada persona y su equipo de protección: casco, chaleco y botas, con un recuadro por elemento.' },
